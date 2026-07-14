@@ -5,8 +5,10 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Search, Loader2 } from "lucide-react";
+import { Search, Loader2, Trash2 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/admin/patients")({
   head: () => ({ meta: [{ title: "Patients — MediCare" }, { name: "robots", content: "noindex" }] }),
@@ -18,12 +20,28 @@ function AP() {
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState("");
 
-  useEffect(() => {
+  const loadPatients = () => {
+    setLoading(true);
     apiFetch("/admin/patients")
       .then(data => setPatients(data))
       .catch(console.error)
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    loadPatients();
   }, []);
+
+  const handleDelete = async (id: number) => {
+    if (!confirm("Are you sure you want to delete this patient? This action cannot be undone.")) return;
+    try {
+      await apiFetch(`/admin/patients/${id}`, { method: "DELETE" });
+      toast.success("Patient deleted successfully");
+      loadPatients();
+    } catch (err: any) {
+      toast.error(err.toString());
+    }
+  };
 
   const data = patients.filter(p =>
     q === "" || `${p.first_name} ${p.last_name}`.toLowerCase().includes(q.toLowerCase())
@@ -43,10 +61,10 @@ function AP() {
       ) : (
         <Card className="border-border p-0">
           <Table>
-            <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Gender</TableHead><TableHead>Blood Group</TableHead><TableHead>Email</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
+            <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Gender</TableHead><TableHead>Blood Group</TableHead><TableHead>Email</TableHead><TableHead>Status</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
             <TableBody>
               {data.length === 0 ? (
-                <TableRow><TableCell colSpan={5} className="h-32 text-center text-muted-foreground">No patients registered yet.</TableCell></TableRow>
+                <TableRow><TableCell colSpan={6} className="h-32 text-center text-muted-foreground">No patients registered yet.</TableCell></TableRow>
               ) : data.map((p, i) => (
                 <TableRow key={i}>
                   <TableCell className="font-medium">{p.first_name} {p.last_name}</TableCell>
@@ -54,6 +72,11 @@ function AP() {
                   <TableCell>{p.blood_group || "—"}</TableCell>
                   <TableCell>{p.email}</TableCell>
                   <TableCell><Badge className="bg-success/15 text-success">Active</Badge></TableCell>
+                  <TableCell className="text-right">
+                    <Button variant="ghost" size="icon" onClick={() => handleDelete(p.id)} className="text-destructive hover:bg-destructive/10">
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>

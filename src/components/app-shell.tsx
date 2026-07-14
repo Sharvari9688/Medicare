@@ -47,7 +47,6 @@ const menus: Record<Role, NavItem[]> = {
     { to: "/admin/patients", label: "Patients", icon: Users },
     { to: "/admin/appointments", label: "Appointments", icon: CalendarClock },
     { to: "/admin/leave", label: "Leave Management", icon: CalendarX },
-    { to: "/admin/specializations", label: "Specializations", icon: Layers },
     { to: "/admin/profile", label: "Profile", icon: UserRound },
   ],
 };

@@ -17,6 +17,7 @@ router.delete('/doctors/:id', adminController.deleteDoctor);
 
 // Patients
 router.get('/patients', adminController.getAllPatients);
+router.delete('/patients/:id', adminController.deletePatient);
 
 // Appointments
 router.get('/appointments', adminController.getAllAppointments);

@@ -277,6 +277,10 @@ function PatientLoginForm({ onSwitch }: { onSwitch: () => void }) {
         body: JSON.stringify({ email, password }),
         requiresAuth: false
       });
+      
+      if (res.user?.role !== "patient") {
+        throw new Error("Invalid credentials for patient portal.");
+      }
 
       auth.setAuth("patient", res.token);
       toast.success("Welcome back!");
@@ -351,6 +355,10 @@ function DoctorLoginForm() {
         body: JSON.stringify({ email, password }),
         requiresAuth: false
       });
+
+      if (res.user?.role !== "doctor") {
+        throw new Error("Invalid credentials for doctor portal.");
+      }
 
       auth.setAuth("doctor", res.token);
       toast.success("Welcome back, Doctor.");

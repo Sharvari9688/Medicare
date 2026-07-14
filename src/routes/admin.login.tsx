@@ -61,6 +61,10 @@ function AdminLogin() {
                 requiresAuth: false
               });
               
+              if (res.user?.role !== "admin") {
+                throw new Error("Invalid credentials for admin portal.");
+              }
+              
               auth.setAuth("admin", res.token);
               toast.success("Signed in as admin");
               nav({ to: "/admin" });

@@ -105,6 +105,19 @@ exports.getAllPatients = async (req, res, next) => {
     }
 };
 
+exports.deletePatient = async (req, res, next) => {
+    try {
+        const { id } = req.params;
+        const [patient] = await db.execute('SELECT user_id FROM patients WHERE id = ?', [id]);
+        if (patient.length === 0) return res.status(404).json({ error: 'Patient not found' });
+
+        await db.execute('DELETE FROM users WHERE id = ?', [patient[0].user_id]);
+        res.json({ message: 'Patient removed successfully' });
+    } catch (error) {
+        next(error);
+    }
+};
+
 // ----- APPOINTMENTS -----
 exports.getAllAppointments = async (req, res, next) => {
     try {
