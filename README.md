@@ -36,10 +36,6 @@ The Admin Portal is intentionally hidden from the main login page to follow real
 
 In production systems, administrators typically access the platform through a dedicated and secure URL rather than the public login page. This improves security and keeps the user interface focused on patients and doctors.
 
-Public Login
-Patient Login
-Doctor Login
-Admin Login
 http://localhost:5173/admin/login
 
 Note: During deployment, this URL becomes:
