@@ -1,13 +1,5 @@
-# 🏥 MediCare Health Cloud
+# 🏥 MediCare Health Cloud  #
 
-> A comprehensive, AI-powered healthcare appointment booking and management platform designed to streamline operations for patients, doctors, and administrators.
-
-![License](https://img.shields.io/badge/License-MIT-blue.svg)
-![React](https://img.shields.io/badge/React-19.0.0-blue.svg)
-![Node.js](https://img.shields.io/badge/Node.js-Express-green.svg)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-orange.svg)
-
----
 
 ## 📖 Project Description
 
@@ -18,29 +10,58 @@ The system is divided into three dedicated portals:
 2.  **Doctor Portal**: For managing daily schedules, writing consultation notes, and prescribing medication.
 3.  **Admin Portal**: For platform administration, doctor onboarding, and leave management.
 
----
+---***---
+
+
+## 📖 Admin Portal Hidden Access
+
+🔒 Why is the Admin Portal Hidden?
+
+The Admin Portal is intentionally hidden from the main login page to follow real-world healthcare application design practices.
+
+In production systems, administrators typically access the platform through a dedicated and secure URL rather than the public login page. This improves security and keeps the user interface focused on patients and doctors.
+
+Public Login
+Patient Login
+Doctor Login
+Admin Login
+http://localhost:5173/admin/login
+
+Note: During deployment, this URL becomes:
+
+https://your-domain.com/admin/login
+
+This design choice demonstrates an understanding of professional role-based access control (RBAC) and real-world application architecture.
+
+
+---***---
+
 
 ## ✨ Features
 
 ### 🧑‍⚕️ For Patients
+
 - **Instant Booking**: Easily search for doctors and book appointments based on real-time availability.
 - **AI Visit Summaries**: Get AI-generated, patient-friendly summaries of medical diagnoses and follow-up steps.
 - **Digital Prescriptions**: Access and track prescribed medications directly from the dashboard.
 - **Secure Profiles**: Manage personal details, health metrics, and contact information.
 
 ### 🩺 For Doctors
+
 - **Daily Dashboard**: View and manage upcoming appointments for the day.
 - **AI Symptom Analysis**: Review AI-generated pre-consultation summaries based on patient-reported symptoms.
 - **Consultation Notes**: Record clinical notes, vitals, primary/secondary diagnoses, and write prescriptions.
 - **Leave Management**: Apply for leaves, which automatically updates booking availability.
 
 ### 🛡️ For Administrators
+
 - **Staff Management**: Register and manage doctor profiles and specialties.
 - **Patient Oversight**: View patient records and platform activity.
 - **Leave Approvals**: Approve or reject doctor leave requests.
 - **System Dashboard**: Monitor overall appointments and platform health.
 
----
+---***---
+
 
 ## 🛠️ Tech Stack
 
@@ -59,7 +80,8 @@ The system is divided into three dedicated portals:
 - **AI Integration**: Groq SDK (Llama 3 70B for Summaries)
 - **Email Service**: Nodemailer
 
----
+---***---
+
 
 ## 📁 Folder Structure
 
@@ -85,7 +107,8 @@ medicare-health-cloud/
 └── package.json              # Frontend dependencies and scripts
 ```
 
----
+---***---
+
 
 ## 🚀 Installation Steps
 
@@ -115,7 +138,8 @@ Open a new terminal window/tab:
 npm install
 ```
 
----
+---***---
+
 
 ## 🔐 Environment Variables
 
@@ -144,7 +168,8 @@ EMAIL_PASS=your_app_password
 LLM_API_KEY=YOUR_GROQ_API_KEY
 ```
 
----
+---***---
+
 
 ## 🗄️ Database Setup
 
@@ -162,7 +187,8 @@ LLM_API_KEY=YOUR_GROQ_API_KEY
    mysql -u root -p medicare_db < database/medicare_db.sql
    ```
 
----
+---***---
+
 
 ## 🏃‍♂️ Running the Application
 
@@ -180,21 +206,14 @@ LLM_API_KEY=YOUR_GROQ_API_KEY
    ```
    *The frontend will run on `http://localhost:5173` (or port provided by Vite)*
 
----
+   *for admin login*
+   'http://localhost:5173/admin/login'
+   
 
-## 📸 Screenshots
+---***---
 
-*(Replace these placeholder links with actual screenshots of your application)*
 
-| Patient Dashboard | Doctor Appointments |
-| :---: | :---: |
-| ![Patient Dashboard](https://via.placeholder.com/600x350.png?text=Patient+Dashboard+Screenshot) | ![Doctor Appointments](https://via.placeholder.com/600x350.png?text=Doctor+Appointments+Screenshot) |
 
-| AI Visit Summary | Admin Doctor Management |
-| :---: | :---: |
-| ![AI Visit Summary](https://via.placeholder.com/600x350.png?text=AI+Visit+Summary+Screenshot) | ![Admin Dashboard](https://via.placeholder.com/600x350.png?text=Admin+Dashboard+Screenshot) |
-
----
 
 ## 🔮 Future Scope
 
@@ -203,12 +222,12 @@ LLM_API_KEY=YOUR_GROQ_API_KEY
 - **Mobile Application**: Build a React Native app for patients to track health metrics on the go.
 - **Lab Integrations**: Direct integration with pathology labs to fetch test results directly into patient profiles.
 
----
+---***---
 
 ## 👨‍💻 Author
 
 **Sharvari**
-- LinkedIn: [Your LinkedIn Profile](https://linkedin.com/in/yourprofile)
+- LinkedIn: [Your LinkedIn Profile](https://www.linkedin.com/in/sharvari-savardekar-5706a529b/)
 - GitHub: [Sharvari9688](https://github.com/Sharvari9688)
 
 ---
