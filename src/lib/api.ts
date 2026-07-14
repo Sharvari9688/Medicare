@@ -1,6 +1,6 @@
 import { auth } from "./auth";
 
-const BASE_URL = "http://localhost:5000/api";
+const BASE_URL = "https://medicare-p7q0.onrender.com";
 
 type FetchOptions = RequestInit & {
   requiresAuth?: boolean;

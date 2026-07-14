@@ -1,5 +1,20 @@
 # 🏥 MediCare Health Cloud  #
 
+**LIVE DEMO (DEPLOYMENT LINK)**
+
+🖥️ Frontend   
+    PATIENT AND DOCTOR LOGIN PORTAL ->     https://medicare-frontend-red.vercel.app 
+    ADMIN LOGIN PORTAL              ->     https://medicare-frontend-red.vercel.app/admin/login
+
+⚙️ Backend API  
+    https://medicare-p7q0.onrender.com       
+
+
+> **Note**
+> - The backend is hosted on Render's free tier, so the first request after a period of inactivity may take 30–60 seconds to respond.
+> - The database is hosted on Railway. AND frontend on vercel
+
+
 
 ## 📖 Project Description
 
@@ -231,4 +246,4 @@ LLM_API_KEY=YOUR_GROQ_API_KEY
 - GitHub: [Sharvari9688](https://github.com/Sharvari9688)
 
 ---
-*If you like this project, please give it a ⭐!*
+
