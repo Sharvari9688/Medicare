@@ -28,6 +28,13 @@ app.get('/api/health', (req, res) => {
     res.status(200).json({ status: 'success', message: 'API is running' });
 });
 
+// Root route
+app.get('/', (req, res) => {
+    res.json({
+        status: 'success',
+        message: 'MediCare Backend is running successfully!'
+    });
+});
 // Error handling middleware
 app.use((err, req, res, next) => {
     console.error(err.stack);
