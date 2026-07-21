@@ -272,7 +272,7 @@ function PatientLoginForm({ onSwitch }: { onSwitch: () => void }) {
     const password = formData.get("pw") as string;
 
     try {
-      const res = await apiFetch("/auth/login", {
+      const res = await apiFetch("/api/auth/register", {
         method: "POST",
         body: JSON.stringify({ email, password }),
         requiresAuth: false
@@ -350,7 +350,7 @@ function DoctorLoginForm() {
     const password = formData.get("pw") as string;
 
     try {
-      const res = await apiFetch("/auth/login", {
+      const res = await apiFetch("/api/auth/register", {
         method: "POST",
         body: JSON.stringify({ email, password }),
         requiresAuth: false

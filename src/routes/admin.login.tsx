@@ -55,7 +55,7 @@ function AdminLogin() {
             const otp = formData.get("otp") as string;
 
             try {
-              const res = await apiFetch("/auth/login", {
+              const res = await apiFetch("/api/auth/register", {
                 method: "POST",
                 body: JSON.stringify({ email, password, otp }),
                 requiresAuth: false
